@@ -14,14 +14,17 @@ export interface PointerTelemetry {
   rawY: number;
   smoothX: number;
   smoothY: number;
+  trailX: number;
+  trailY: number;
   /** Normalized -1..1 from viewport center */
   nx: number;
   ny: number;
-  /** Velocity components in px/frame */
+  /** Velocity components in px/s normalized */
   vx: number;
   vy: number;
   /** Smoothed speed 0..1 */
   speed: number;
+  dt: number;
   isActive: boolean;
   isTouch: boolean;
   mode: CursorMode;
@@ -49,16 +52,22 @@ export const MotionProvider: React.FC<{ children: React.ReactNode }> = ({
     typeof window !== 'undefined' &&
     window.matchMedia?.('(hover: hover) and (pointer: fine)').matches;
 
+  const initX = typeof window !== 'undefined' ? window.innerWidth / 2 : 0;
+  const initY = typeof window !== 'undefined' ? window.innerHeight / 2 : 0;
+
   const telemetryRef = useRef<PointerTelemetry>({
-    rawX: typeof window !== 'undefined' ? window.innerWidth / 2 : 0,
-    rawY: typeof window !== 'undefined' ? window.innerHeight / 2 : 0,
-    smoothX: typeof window !== 'undefined' ? window.innerWidth / 2 : 0,
-    smoothY: typeof window !== 'undefined' ? window.innerHeight / 2 : 0,
+    rawX: initX,
+    rawY: initY,
+    smoothX: initX,
+    smoothY: initY,
+    trailX: initX,
+    trailY: initY,
     nx: 0,
     ny: 0,
     vx: 0,
     vy: 0,
     speed: 0,
+    dt: 0.016,
     isActive: false,
     isTouch: !isFinePointer,
     mode: 'default',
@@ -79,6 +88,7 @@ export const MotionProvider: React.FC<{ children: React.ReactNode }> = ({
 
   useEffect(() => {
     let rafId = 0;
+    let lastTime = performance.now();
     let lastRawX = telemetryRef.current.rawX;
     let lastRawY = telemetryRef.current.rawY;
 
@@ -100,6 +110,15 @@ export const MotionProvider: React.FC<{ children: React.ReactNode }> = ({
 
     const onPointerMove = (e: PointerEvent) => {
       const t = telemetryRef.current;
+      // Snap on initial entry so cursor doesn't fly across from screen center
+      if (!t.isActive) {
+        t.smoothX = e.clientX;
+        t.smoothY = e.clientY;
+        t.trailX = e.clientX;
+        t.trailY = e.clientY;
+        lastRawX = e.clientX;
+        lastRawY = e.clientY;
+      }
       t.rawX = e.clientX;
       t.rawY = e.clientY;
       t.isActive = true;
@@ -114,31 +133,43 @@ export const MotionProvider: React.FC<{ children: React.ReactNode }> = ({
       telemetryRef.current.isActive = false;
     };
 
-    const tick = () => {
+    const tick = (now: number) => {
       const t = telemetryRef.current;
-      const lerp = reducedMotion ? 1 : 0.16;
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+      lastTime = now;
+      t.dt = dt;
 
-      const prevSmoothX = t.smoothX;
-      const prevSmoothY = t.smoothY;
-
-      t.smoothX += (t.rawX - t.smoothX) * lerp;
-      t.smoothY += (t.rawY - t.smoothY) * lerp;
-
-      const instVx = t.rawX - lastRawX;
-      const instVy = t.rawY - lastRawY;
+      // Time-based exponential smoothing coefficients (frame-rate independent)
+      const instDx = t.rawX - lastRawX;
+      const instDy = t.rawY - lastRawY;
       lastRawX = t.rawX;
       lastRawY = t.rawY;
 
-      t.vx = t.smoothX - prevSmoothX;
-      t.vy = t.smoothY - prevSmoothY;
+      const instVelocity = Math.hypot(instDx, instDy) / dt;
+      const rawSpeed = Math.min(1, instVelocity / 2400);
+      const speedAlpha = 1 - Math.exp(-14 * dt);
+      t.speed += (rawSpeed - t.speed) * speedAlpha;
 
-      const rawSpeed = Math.min(1, Math.hypot(instVx, instVy) / 48);
-      t.speed += (rawSpeed - t.speed) * 0.18;
+      // Primary cursor: crisp, responsive exponential tracking (no mechanical lag)
+      const primaryAlpha = reducedMotion ? 1 : 1 - Math.exp(-42 * dt);
+      const prevSmoothX = t.smoothX;
+      const prevSmoothY = t.smoothY;
+      t.smoothX += (t.rawX - t.smoothX) * primaryAlpha;
+      t.smoothY += (t.rawY - t.smoothY) * primaryAlpha;
+
+      // Velocity-aware secondary trail cursor (catches up faster during rapid sweeps)
+      const trailRate = 12 + t.speed * 11;
+      const trailAlpha = reducedMotion ? 1 : 1 - Math.exp(-trailRate * dt);
+      t.trailX += (t.rawX - t.trailX) * trailAlpha;
+      t.trailY += (t.rawY - t.trailY) * trailAlpha;
+
+      t.vx = (t.smoothX - prevSmoothX) / Math.max(dt * 60, 0.5);
+      t.vy = (t.smoothY - prevSmoothY) / Math.max(dt * 60, 0.5);
 
       const vw = window.innerWidth || 1;
       const vh = window.innerHeight || 1;
-      t.nx = (t.smoothX / vw) * 2 - 1;
-      t.ny = (t.smoothY / vh) * 2 - 1;
+      t.nx = (t.trailX / vw) * 2 - 1;
+      t.ny = (t.trailY / vh) * 2 - 1;
 
       if (!reducedMotion) {
         document.documentElement.style.setProperty('--pointer-nx', t.nx.toFixed(4));

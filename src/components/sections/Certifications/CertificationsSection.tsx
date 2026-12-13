@@ -32,7 +32,7 @@ export const CertificationsSection: React.FC = () => {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          sector="SECTOR 06 // CREDENTIALS"
+          sector="05 / DEVELOPMENT RECORD — CREDENTIALS"
           heading="MILESTONES & RECOGNITION."
           subheading="Verified technical certifications, industry programs, and practical simulations."
           theme="dark"

@@ -83,9 +83,11 @@ export interface CertificationItem {
 export interface ResumeDossier {
   id: string;
   code: string;
-  category: string;
+  roleTitle: string;
+  pdfHeadline: string;
   description: string;
-  targetRoles: string[];
-  expectedFilename: string;
-  directoryHint: string;
+  skills: string[];
+  featuredProjects: string[];
+  pdfFilename: string;
+  downloadFilename: string;
 }

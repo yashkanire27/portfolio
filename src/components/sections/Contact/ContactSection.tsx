@@ -53,7 +53,7 @@ export const ContactSection: React.FC = () => {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          sector="SECTOR 09 // START THE NEXT JOURNEY"
+          sector="06 / NEXT DESTINATION"
           heading="READY FOR THE NEXT BUILD?"
           subheading="Whether it's building software, exploring data or creating something intelligent, I'm always interested in meaningful opportunities and ideas."
           theme="dark"

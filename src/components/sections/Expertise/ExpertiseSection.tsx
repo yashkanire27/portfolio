@@ -27,7 +27,7 @@ export const ExpertiseSection: React.FC = () => {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          sector="SECTOR 02 // TECHNICAL TELEMETRY"
+          sector="02 / ENGINEERING TELEMETRY"
           heading="PRECISION IN EVERY LINE OF CODE."
           subheading="The tools behind the build."
           theme="light"

@@ -1,59 +1,72 @@
-import type { ExperienceItem } from '../types/portfolio';
+export interface PitStopExperience {
+  id: string;
+  stopCode: string;
+  pitTitle: string;
+  role: string;
+  organization?: string;
+  period?: string;
+  /** Normalized position 0..1 along the open-ended career circuit path */
+  trackProgress: number;
+  responsibilities: string[];
+}
 
-export const EXPERIENCES: ExperienceItem[] = [
+export const PIT_STOP_EXPERIENCES: PitStopExperience[] = [
   {
-    id: 'softspera',
-    sector: 'LAP 01 // TRAINING & MENTORSHIP',
-    role: 'DATA ANALYTICS & PYTHON TRAINER',
+    id: 'pit-01-training',
+    stopCode: 'PIT STOP 01',
+    pitTitle: 'TECHNICAL TRAINING',
+    role: 'Data Analytics & Python Trainer',
     organization: 'Softspera Technology Pvt. Ltd.',
     period: 'June 2026 – December 2026',
-    type: 'Training',
+    trackProgress: 0.16,
     responsibilities: [
-      'Conducted practical training in Python Programming, Data Analytics, SQL, Microsoft Excel and Power BI.',
-      'Mentored students through programming exercises, data cleaning, visualization and exploratory data analysis.',
-      'Designed practical assignments and case studies.',
-      'Guided learners in developing dashboards, reports and data-driven applications.',
+      'Conducted practical training in Python, SQL, Excel, Power BI and Data Analytics.',
+      'Mentored students through programming and analytics exercises.',
+      'Guided learners through data cleaning, EDA and visualization.',
+      'Developed practical assignments and case studies.',
     ],
   },
   {
-    id: 'sunbeam',
-    sector: 'LAP 02 // INDUSTRY INTERNSHIP',
-    role: 'DATA SCIENCE & MACHINE LEARNING INTERN',
-    organization: 'Sunbeam Infotech (CDAC)',
-    location: 'Pune',
+    id: 'pit-02-internship',
+    stopCode: 'PIT STOP 02',
+    pitTitle: 'INDUSTRY EXPOSURE',
+    role: 'Data Science & Machine Learning Intern',
+    organization: 'Sunbeam Infotech (CDAC), Pune',
     period: 'December 2025 – January 2026',
-    type: 'Internship',
+    trackProgress: 0.41,
     responsibilities: [
-      'Cleaned and preprocessed datasets using Python, Pandas and NumPy.',
-      'Performed exploratory data analysis and visualization.',
-      'Developed and evaluated machine learning models using Scikit-learn.',
-      'Worked with SQL, Excel and Power BI for reporting and analytics.',
+      'Worked with Python, Pandas and NumPy.',
+      'Performed exploratory data analysis.',
+      'Explored machine learning workflows using Scikit-learn.',
+      'Worked with SQL, Excel and Power BI.',
     ],
   },
   {
-    id: 'freelance',
-    sector: 'LAP 03 // CLIENT DELIVERY',
-    role: 'FREELANCE WEB DEVELOPER',
-    organization: 'Independent Client Work',
-    period: 'Client Engagements',
-    type: 'Freelance',
+    id: 'pit-03-freelance',
+    stopCode: 'PIT STOP 03',
+    pitTitle: 'INDEPENDENT BUILDS',
+    role: 'Freelance Web Developer',
+    trackProgress: 0.66,
     responsibilities: [
-      'Developed responsive websites for client requirements using HTML, CSS and JavaScript.',
-      'Integrated REST APIs.',
-      'Focused on usability, responsive design and maintainable delivery.',
+      'Developed responsive websites for client requirements.',
+      'Worked on frontend development and UI implementation.',
+      'Integrated APIs.',
+      'Focused on usability and responsive layouts.',
+      'Worked on practical digital solutions for businesses.',
     ],
   },
   {
-    id: 'acses',
-    sector: 'LAP 04 // STUDENT LEADERSHIP',
-    role: 'SECRETARY — ACSES',
+    id: 'pit-04-leadership',
+    stopCode: 'PIT STOP 04',
+    pitTitle: 'LEADERSHIP & COLLABORATION',
+    role: 'Secretary — ACSES',
     organization: 'Association of Computer Science & Engineering Students',
-    period: 'Departmental Leadership',
-    type: 'Leadership',
+    trackProgress: 0.88,
     responsibilities: [
       'Coordinated technical events and workshops.',
       'Supported student teams and departmental activities.',
-      'Assisted with planning, execution and communication.',
+      'Participated in planning and execution.',
+      'Developed communication, leadership and coordination skills.',
     ],
   },
 ];

@@ -15,23 +15,23 @@ export const AboutSection: React.FC = () => {
   return (
     <section
       id="about"
-      className="bg-carbon-weave relative overflow-hidden py-20 text-white md:py-28"
+      className="bg-editorial-grid relative overflow-hidden bg-[#F4F1EB] py-20 text-[#171717] md:py-28"
     >
       {/* Oversized Watermark 27 */}
       <div
         ref={bgNumberRef}
         aria-hidden="true"
-        className="pointer-events-none absolute -right-8 top-10 select-none font-display text-[22rem] leading-none text-white/[0.03] will-change-transform md:text-[32rem]"
+        className="pointer-events-none absolute -right-8 top-10 select-none font-display text-[22rem] leading-none text-[#171717]/[0.045] will-change-transform md:text-[32rem]"
       >
         {PROFILE.racingNumber}
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          sector="SECTOR 01 // DRIVER PROFILE"
+          sector="01 / DRIVER PROFILE"
           heading={PROFILE.about.heading}
           subheading={PROFILE.about.subheading}
-          theme="dark"
+          theme="light"
           rightMeta={`IDENTITY // NO. ${PROFILE.racingNumber}`}
         />
 
@@ -133,8 +133,8 @@ export const AboutSection: React.FC = () => {
                     key={idx}
                     className={`leading-relaxed ${
                       idx === 0
-                        ? 'font-grotesk text-lg font-medium text-white sm:text-xl'
-                        : 'text-sm text-[#D6D3CD] sm:text-base'
+                        ? 'font-grotesk text-lg font-semibold text-[#171717] sm:text-xl'
+                        : 'text-sm text-[#171717]/80 sm:text-base'
                     }`}
                   >
                     {para}
@@ -156,18 +156,18 @@ export const AboutSection: React.FC = () => {
                     delay: idx * 0.08,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="group relative border border-white/10 bg-[#171717]/90 p-5 transition-colors hover:border-[#C8102E]/70"
+                  className="group relative border border-[#171717]/15 bg-white p-5 transition-colors hover:border-[#C8102E]"
                 >
                   <div className="mb-3 flex items-center justify-between">
                     <span className="font-display text-3xl text-[#C8102E]">
                       {pillar.number}
                     </span>
-                    <span className="h-[2px] w-8 bg-white/15 transition-all duration-300 group-hover:w-14 group-hover:bg-[#FFD43B]" />
+                    <span className="h-[2px] w-8 bg-[#171717]/15 transition-all duration-300 group-hover:w-14 group-hover:bg-[#FFD43B]" />
                   </div>
-                  <h3 className="font-headline text-xl tracking-wider text-white">
+                  <h3 className="font-headline text-xl tracking-wider text-[#171717]">
                     {pillar.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#A8A29E]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#77716B]">
                     {pillar.description}
                   </p>
                 </motion.article>

@@ -1,72 +1,170 @@
 import type { ResumeDossier } from '../types/portfolio';
 
 /**
- * Automatically detects actual PDF files placed inside `src/assets/resumes/`.
- * When a PDF file exists, Vite bundles it and exposes a genuine download URL.
- * When missing, the UI renders an honest placeholder instructing which file to add.
+ * Maps each selectable career profile directly to the verified PDF files
+ * stored inside `public/resumes/` (served at `/resumes/<filename>`).
+ * Descriptions and skill tags come directly from each PDF's actual contents.
  */
-const resumeModules = import.meta.glob('../assets/resumes/*.pdf', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-}) as Record<string, string>;
-
 export const RESUME_DOSSIERS: ResumeDossier[] = [
   {
-    id: 'master',
+    id: 'software-engineer',
     code: 'DOSSIER-01',
-    category: 'Master Resume',
+    roleTitle: 'Software Engineer',
+    pdfHeadline: 'Software Developer | Full-Stack Developer',
     description:
-      'Complete engineering overview combining software development, data analytics, machine learning, technical training, and leadership.',
-    targetRoles: ['General SWE', 'Graduate Engineer', 'Cross-Domain Roles'],
-    expectedFilename: 'Yash_Kanire_Master_Resume.pdf',
-    directoryHint: 'src/assets/resumes/Yash_Kanire_Master_Resume.pdf',
+      'Focused on full-stack web and multi-platform applications, REST API integration, relational database modeling, and responsive React + TypeScript interfaces.',
+    skills: [
+      'React.js',
+      'TypeScript',
+      'Node.js',
+      'Express.js',
+      'PostgreSQL',
+      'Prisma',
+      'JWT',
+      'Python',
+      'Java',
+      'MySQL',
+    ],
+    featuredProjects: [
+      'Poultry Farm Billing & Management System',
+      'CafeFlow',
+      'Punch-App',
+      'Autism Connect India',
+    ],
+    pdfFilename: 'Yash-SDE.pdf',
+    downloadFilename: 'Yash_Kanire_Software_Engineer_Resume.pdf',
   },
   {
-    id: 'software-dev',
+    id: 'data-analyst',
     code: 'DOSSIER-02',
-    category: 'Software Development Resume',
+    roleTitle: 'Data Analyst',
+    pdfHeadline: 'Data Analyst | Python | SQL | Power BI',
     description:
-      'Focused on React.js, TypeScript, Node.js, Express.js, FastAPI, Django, PostgreSQL, MySQL, and full-stack product builds.',
-    targetRoles: ['Full-Stack Developer', 'Frontend Engineer', 'Backend Developer'],
-    expectedFilename: 'Yash_Kanire_Software_Development_Resume.pdf',
-    directoryHint: 'src/assets/resumes/Yash_Kanire_Software_Development_Resume.pdf',
+      'Centred on data cleaning, preprocessing, exploratory data analysis, SQL querying, Power BI KPI dashboards, Excel reporting, and Python data visualization.',
+    skills: [
+      'Python',
+      'SQL',
+      'Power BI',
+      'Microsoft Excel',
+      'Pandas',
+      'NumPy',
+      'Matplotlib',
+      'Seaborn',
+      'EDA',
+      'Scikit-learn',
+    ],
+    featuredProjects: [
+      'Sales Analytics Dashboard',
+      'Vehicle Insurance Prediction System',
+      'Slotify',
+      'Autism Connect India',
+    ],
+    pdfFilename: 'Yash-Data-Analytics.pdf',
+    downloadFilename: 'Yash_Kanire_Data_Analyst_Resume.pdf',
   },
   {
-    id: 'data-analytics',
+    id: 'ai-ml-engineer',
     code: 'DOSSIER-03',
-    category: 'Data Analytics Resume',
+    roleTitle: 'AI / ML Engineer',
+    pdfHeadline: 'AI/ML Engineer | Data Science | Generative AI',
     description:
-      'Highlights Python, SQL, Power BI, Microsoft Excel, Pandas, exploratory data analysis, dashboard reporting, and trainer experience.',
-    targetRoles: ['Data Analyst', 'BI Developer', 'Analytics Trainer'],
-    expectedFilename: 'Yash_Kanire_Data_Analytics_Resume.pdf',
-    directoryHint: 'src/assets/resumes/Yash_Kanire_Data_Analytics_Resume.pdf',
+      'Highlights predictive machine learning models, feature engineering, NLP and TF-IDF similarity workflows, FastAPI/Django inference apps, and Gemini & Groq LLM integrations.',
+    skills: [
+      'Python',
+      'Scikit-learn',
+      'FastAPI',
+      'NLTK',
+      'TF-IDF',
+      'Gemini API',
+      'Groq API',
+      'LLM Integration',
+      'Django',
+      'Flask',
+    ],
+    featuredProjects: [
+      'ResumeAI',
+      'MediScanAI',
+      'Slotify',
+      'Autism Connect India',
+    ],
+    pdfFilename: 'Yash-AI.pdf',
+    downloadFilename: 'Yash_Kanire_AI_ML_Engineer_Resume.pdf',
   },
   {
-    id: 'ai-ml',
+    id: 'cloud-devops-engineer',
     code: 'DOSSIER-04',
-    category: 'AI / ML Resume',
+    roleTitle: 'Cloud / DevOps Engineer',
+    pdfHeadline: 'Cloud / DevOps Engineer',
     description:
-      'Centred on Scikit-learn, NLP, TF-IDF, feature engineering, Gemini & Groq LLM integrations, and ML projects including ResumeAI and Slotify.',
-    targetRoles: ['ML Intern / Engineer', 'NLP Developer', 'Applied AI Builder'],
-    expectedFilename: 'Yash_Kanire_AI_ML_Resume.pdf',
-    directoryHint: 'src/assets/resumes/Yash_Kanire_AI_ML_Resume.pdf',
+      'Grounded in AWS Cloud Practitioner Essentials, cloud computing fundamentals, backend REST APIs, relational databases, and Git/GitHub engineering workflows.',
+    skills: [
+      'AWS Cloud Fundamentals',
+      'Cloud Computing Concepts',
+      'React.js',
+      'TypeScript',
+      'Node.js',
+      'Express.js',
+      'Python',
+      'MySQL',
+      'SQLite',
+      'Git & GitHub',
+    ],
+    featuredProjects: ['Autism Connect India', 'ResumeAI', 'Slotify'],
+    pdfFilename: 'Yash-Cloud.pdf',
+    downloadFilename: 'Yash_Kanire_Cloud_DevOps_Resume.pdf',
   },
   {
-    id: 'cloud-devops',
+    id: 'master-resume',
     code: 'DOSSIER-05',
-    category: 'Cloud / DevOps Fundamentals Resume',
+    roleTitle: 'Master Resume',
+    pdfHeadline: 'Software Developer | AI/ML | Data Analytics | Cloud Fundamentals',
     description:
-      'Emphasizes AWS Cloud Fundamentals, deployment workflows, Git/GitHub, Linux/SQL tooling, and relational/cloud database foundations.',
-    targetRoles: ['Cloud Fundamentals Trainee', 'Junior Platform Support'],
-    expectedFilename: 'Yash_Kanire_Cloud_DevOps_Resume.pdf',
-    directoryHint: 'src/assets/resumes/Yash_Kanire_Cloud_DevOps_Resume.pdf',
+      'Complete two-page engineering dossier covering full-stack systems, data analytics, machine learning, generative AI, technical training, and all ten builds.',
+    skills: [
+      'Full-Stack Development',
+      'Python',
+      'React.js',
+      'Node.js',
+      'FastAPI',
+      'PostgreSQL',
+      'Power BI',
+      'Scikit-learn',
+      'Gemini API',
+      'AWS Fundamentals',
+    ],
+    featuredProjects: [
+      'Poultry Farm Billing',
+      'CafeFlow',
+      'Punch-App',
+      'Autism Connect India',
+      'ResumeAI',
+    ],
+    pdfFilename: 'Yash-Master-Resume.pdf',
+    downloadFilename: 'Yash_Kanire_Master_Resume.pdf',
   },
 ];
 
-export function resolveResumeUrl(expectedFilename: string): string | null {
-  const matchKey = Object.keys(resumeModules).find((path) =>
-    path.endsWith(`/${expectedFilename}`)
-  );
-  return matchKey ? resumeModules[matchKey] : null;
+export function getResumePublicUrl(pdfFilename: string): string {
+  return `/resumes/${pdfFilename}`;
+}
+
+/**
+ * Verifies at runtime that the target PDF exists and is served as an actual PDF
+ * (preventing SPA fallback HTML from being misreported as available).
+ */
+export async function verifyPdfExists(
+  url: string,
+  signal?: AbortSignal
+): Promise<boolean> {
+  try {
+    const res = await fetch(url, { method: 'HEAD', signal });
+    if (!res.ok) return false;
+    const contentType = res.headers.get('content-type') || '';
+    if (contentType && contentType.includes('text/html')) {
+      return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
 }

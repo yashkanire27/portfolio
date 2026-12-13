@@ -26,24 +26,28 @@ interface UseHelmetRevealOptions {
 }
 
 function createOrganicLobes(baseRadius: number): LobeSpec[] {
-  const count = 6;
+  const count = 7;
   const lobes: LobeSpec[] = [];
   for (let i = 0; i < count; i++) {
-    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.7;
-    const dist = baseRadius * (0.14 + Math.random() * 0.34);
+    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.78;
+    const dist = baseRadius * (0.12 + Math.random() * 0.42);
     lobes.push({
       offsetX: Math.cos(angle) * dist,
       offsetY: Math.sin(angle) * dist,
-      radiusX: baseRadius * (0.48 + Math.random() * 0.44),
-      radiusY: baseRadius * (0.34 + Math.random() * 0.38),
+      radiusX: baseRadius * (0.45 + Math.random() * 0.5),
+      radiusY: baseRadius * (0.3 + Math.random() * 0.4),
       rotation: Math.random() * Math.PI,
-      jaggedAngle: angle + (Math.random() - 0.5) * 0.6,
-      jaggedDist: baseRadius * (0.45 + Math.random() * 0.42),
+      jaggedAngle: angle + (Math.random() - 0.5) * 0.65,
+      jaggedDist: baseRadius * (0.5 + Math.random() * 0.48),
     });
   }
   return lobes;
 }
 
+/**
+ * Full-body organic canvas brush reveal across the complete aligned driver portrait
+ * (helmet, head, shoulders, arms, and visible torso).
+ */
 export function useHelmetReveal({
   faceSrc,
   helmetSrc,
@@ -58,7 +62,9 @@ export function useHelmetReveal({
   const helmetImgRef = useRef<HTMLImageElement | null>(null);
 
   const stampsRef = useRef<BrushStamp[]>([]);
-  const lastPointRef = useRef<{ x: number; y: number } | null>(null);
+  const targetNormRef = useRef<{ x: number; y: number } | null>(null);
+  const smoothPointRef = useRef<{ x: number; y: number } | null>(null);
+  const lastStampPointRef = useRef<{ x: number; y: number } | null>(null);
   const lastInteractionRef = useRef<number>(0);
   const rafRef = useRef<number>(0);
   const needsDrawRef = useRef<boolean>(true);
@@ -66,7 +72,7 @@ export function useHelmetReveal({
   const [imagesReady, setImagesReady] = useState(false);
   const [isRevealing, setIsRevealing] = useState(false);
 
-  // Load both aligned portrait layers
+  // Preload both aligned portrait layers
   useEffect(() => {
     let active = true;
     const face = new Image();
@@ -95,49 +101,35 @@ export function useHelmetReveal({
     };
   }, [faceSrc, helmetSrc]);
 
-  const addBrushSegment = useCallback(
-    (normX: number, normY: number, brushRadiusFactor = 0.105) => {
-      if (reducedMotion) return;
+  const stampSegmentTo = useCallback(
+    (x: number, y: number, brushRadiusFactor = 0.115) => {
       const canvas = canvasRef.current;
       if (!canvas) return;
-
       const w = canvas.width;
-      const h = canvas.height;
-      // Restrict active reveal strictly to the helmet / head zone above the collar
-      const maxHelmetY = h * 0.61;
-      const x = normX * w;
-      const y = normY * h;
-
-      if (y > maxHelmetY) {
-        lastPointRef.current = null;
-        return;
-      }
-
-      const baseRadius = Math.max(26, w * brushRadiusFactor);
+      const baseRadius = Math.max(28, w * brushRadiusFactor);
       const now = performance.now();
       lastInteractionRef.current = now;
 
-      const prev = lastPointRef.current;
+      const prev = lastStampPointRef.current;
       if (prev) {
         const dx = x - prev.x;
         const dy = y - prev.y;
         const dist = Math.hypot(dx, dy);
-        const step = Math.max(8, baseRadius * 0.22);
-        const steps = Math.min(28, Math.max(1, Math.ceil(dist / step)));
+        // Consistent spacing so rapid pointer sweeps never leave gaps
+        const step = Math.max(6, baseRadius * 0.18);
+        const steps = Math.min(36, Math.max(1, Math.ceil(dist / step)));
 
         for (let i = 1; i <= steps; i++) {
           const t = i / steps;
           const ix = prev.x + dx * t;
           const iy = prev.y + dy * t;
-          if (iy <= maxHelmetY) {
-            stampsRef.current.push({
-              x: ix,
-              y: iy,
-              createdAt: now,
-              baseRadius: baseRadius * (0.9 + Math.random() * 0.24),
-              lobes: createOrganicLobes(baseRadius),
-            });
-          }
+          stampsRef.current.push({
+            x: ix,
+            y: iy,
+            createdAt: now,
+            baseRadius: baseRadius * (0.9 + Math.random() * 0.25),
+            lobes: createOrganicLobes(baseRadius),
+          });
         }
       } else {
         stampsRef.current.push({
@@ -149,22 +141,48 @@ export function useHelmetReveal({
         });
       }
 
-      // Cap stamp buffer for steady 60fps
-      if (stampsRef.current.length > 260) {
-        stampsRef.current.splice(0, stampsRef.current.length - 260);
+      if (stampsRef.current.length > 320) {
+        stampsRef.current.splice(0, stampsRef.current.length - 320);
       }
 
-      lastPointRef.current = { x, y };
+      lastStampPointRef.current = { x, y };
       needsDrawRef.current = true;
     },
-    [reducedMotion]
+    []
+  );
+
+  const addBrushSegment = useCallback(
+    (normX: number, normY: number, brushRadiusFactor = 0.115) => {
+      if (reducedMotion) return;
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+
+      const clampedX = Math.max(0, Math.min(1, normX));
+      const clampedY = Math.max(0, Math.min(1, normY));
+      const targetX = clampedX * canvas.width;
+      const targetY = clampedY * canvas.height;
+
+      targetNormRef.current = { x: clampedX, y: clampedY };
+
+      if (!smoothPointRef.current) {
+        smoothPointRef.current = { x: targetX, y: targetY };
+        stampSegmentTo(targetX, targetY, brushRadiusFactor);
+      } else {
+        // Immediate high-responsiveness stamp interpolation to eliminate lag
+        stampSegmentTo(targetX, targetY, brushRadiusFactor);
+        smoothPointRef.current = { x: targetX, y: targetY };
+      }
+    },
+    [reducedMotion, stampSegmentTo]
   );
 
   const resetPointerChain = useCallback(() => {
-    lastPointRef.current = null;
+    targetNormRef.current = null;
+    smoothPointRef.current = null;
+    lastStampPointRef.current = null;
   }, []);
 
-  // Sync backing canvas resolution cleanly on resize
+  // Keep canvas HiDPI synchronized
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -204,7 +222,7 @@ export function useHelmetReveal({
   useEffect(() => {
     if (!imagesReady) return;
 
-    let idleTimer = 0;
+    let idleTick = 0;
     const isTouchDevice =
       typeof window !== 'undefined' &&
       (window.matchMedia?.('(pointer: coarse)').matches || 'ontouchstart' in window);
@@ -221,28 +239,27 @@ export function useHelmetReveal({
       const h = canvas.height;
       if (w === 0 || h === 0) return;
 
-      // Mobile subtle automatic idle reveal across the visor when visitor hasn't dragged recently
+      // Mobile gentle idle organic sweep when user hasn't dragged recently
       if (
         isTouchDevice &&
         !reducedMotion &&
-        now - lastInteractionRef.current > 3400 &&
+        now - lastInteractionRef.current > 3600 &&
         stampsRef.current.length === 0
       ) {
-        idleTimer += 1;
-        if (idleTimer % 4 === 0) {
-          const phase = (now * 0.0022) % (Math.PI * 2);
-          const sweepX = 0.5 + Math.sin(phase) * 0.13;
-          const sweepY = 0.36 + Math.sin(phase * 2) * 0.035;
-          addBrushSegment(sweepX, sweepY, 0.085);
-          // Only burst a short sweep then rest
-          if (phase > Math.PI * 1.45) {
+        idleTick += 1;
+        if (idleTick % 3 === 0) {
+          const phase = (now * 0.0024) % (Math.PI * 2);
+          const sweepX = 0.5 + Math.sin(phase) * 0.14;
+          const sweepY = 0.34 + Math.sin(phase * 2) * 0.04;
+          addBrushSegment(sweepX, sweepY, 0.095);
+          if (phase > Math.PI * 1.4) {
             lastInteractionRef.current = now;
             resetPointerChain();
           }
         }
       }
 
-      // Prune expired brush nodes (> trailDurationMs)
+      // Prune expired brush stamps (> 1100ms)
       const alive: BrushStamp[] = [];
       for (let i = 0; i < stampsRef.current.length; i++) {
         const s = stampsRef.current[i];
@@ -265,32 +282,24 @@ export function useHelmetReveal({
       const workCtx = helmetWork.getContext('2d');
       if (!mainCtx || !maskCtx || !workCtx) return;
 
-      // 1. Paint organic irregular brush trail onto offscreen maskCanvas
+      // 1. Paint full-body organic irregular brush trail onto offscreen maskCanvas
       maskCtx.clearRect(0, 0, w, h);
 
       if (alive.length > 0) {
-        maskCtx.save();
-        // Clip strictly above the suit collar so red racing suit stays unchanged
-        maskCtx.beginPath();
-        maskCtx.rect(0, 0, w, h * 0.61);
-        maskCtx.clip();
-
         for (let i = 0; i < alive.length; i++) {
           const stamp = alive[i];
           const progress = (now - stamp.createdAt) / trailDurationMs;
-          // Hold near full size briefly, then shrink organically to 0 at 1100ms
           const shrinkCurve =
-            progress < 0.24
+            progress < 0.22
               ? 1
-              : Math.max(0, 1 - Math.pow((progress - 0.24) / 0.76, 1.55));
+              : Math.max(0, 1 - Math.pow((progress - 0.22) / 0.78, 1.55));
           const alphaCurve =
-            progress < 0.35
+            progress < 0.32
               ? 1
-              : Math.max(0, 1 - Math.pow((progress - 0.35) / 0.65, 1.35));
+              : Math.max(0, 1 - Math.pow((progress - 0.32) / 0.68, 1.35));
 
           if (shrinkCurve <= 0.02 || alphaCurve <= 0.02) continue;
 
-          // Core irregular ellipse + overlapping torn lobes
           for (let j = 0; j < stamp.lobes.length; j++) {
             const lobe = stamp.lobes[j];
             const lx = stamp.x + lobe.offsetX * shrinkCurve;
@@ -303,9 +312,9 @@ export function useHelmetReveal({
             maskCtx.rotate(lobe.rotation);
             maskCtx.scale(1, ry / rx);
 
-            const grad = maskCtx.createRadialGradient(0, 0, rx * 0.22, 0, 0, rx);
-            grad.addColorStop(0, `rgba(0,0,0,${(0.95 * alphaCurve).toFixed(3)})`);
-            grad.addColorStop(0.68, `rgba(0,0,0,${(0.75 * alphaCurve).toFixed(3)})`);
+            const grad = maskCtx.createRadialGradient(0, 0, rx * 0.24, 0, 0, rx);
+            grad.addColorStop(0, `rgba(0,0,0,${(0.96 * alphaCurve).toFixed(3)})`);
+            grad.addColorStop(0.66, `rgba(0,0,0,${(0.76 * alphaCurve).toFixed(3)})`);
             grad.addColorStop(1, 'rgba(0,0,0,0)');
 
             maskCtx.fillStyle = grad;
@@ -315,13 +324,13 @@ export function useHelmetReveal({
             maskCtx.restore();
 
             // Torn edge satellite flecks along irregular perimeter
-            if (j % 2 === 0 && shrinkCurve > 0.25) {
+            if (j % 2 === 0 && shrinkCurve > 0.22) {
               const jx = stamp.x + Math.cos(lobe.jaggedAngle) * lobe.jaggedDist * shrinkCurve;
               const jy = stamp.y + Math.sin(lobe.jaggedAngle) * lobe.jaggedDist * shrinkCurve;
-              const jr = Math.max(2, stamp.baseRadius * 0.24 * shrinkCurve);
+              const jr = Math.max(2, stamp.baseRadius * 0.26 * shrinkCurve);
 
               const jGrad = maskCtx.createRadialGradient(jx, jy, 0, jx, jy, jr);
-              jGrad.addColorStop(0, `rgba(0,0,0,${(0.8 * alphaCurve).toFixed(3)})`);
+              jGrad.addColorStop(0, `rgba(0,0,0,${(0.82 * alphaCurve).toFixed(3)})`);
               jGrad.addColorStop(1, 'rgba(0,0,0,0)');
               maskCtx.fillStyle = jGrad;
               maskCtx.beginPath();
@@ -330,11 +339,9 @@ export function useHelmetReveal({
             }
           }
         }
-
-        maskCtx.restore();
       }
 
-      // 2. Composite helmet overlay minus the organic brush trail on offscreen helmetWorkCanvas
+      // 2. Erase helmeted top layer inside the organic trail (never exposes background)
       workCtx.clearRect(0, 0, w, h);
       workCtx.globalCompositeOperation = 'source-over';
       workCtx.drawImage(helmetImg, 0, 0, w, h);
@@ -345,7 +352,7 @@ export function useHelmetReveal({
         workCtx.globalCompositeOperation = 'source-over';
       }
 
-      // 3. Draw Base Face Portrait + Masked Helmet Overlay onto visible canvas
+      // 3. Draw complete unhelmeted base + masked helmeted top onto visible canvas
       mainCtx.clearRect(0, 0, w, h);
       mainCtx.drawImage(faceImg, 0, 0, w, h);
       mainCtx.drawImage(helmetWork, 0, 0, w, h);

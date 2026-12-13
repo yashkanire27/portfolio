@@ -11,11 +11,11 @@ export const EducationSection: React.FC = () => {
   return (
     <section
       id="education"
-      className="bg-editorial-grid relative overflow-hidden bg-[#EAE5DC] py-20 text-[#171717] md:py-28"
+      className="bg-editorial-grid relative overflow-hidden bg-[#F4F1EB] py-20 text-[#171717] md:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          sector="SECTOR 05 // ACADEMIC CHASSIS"
+          sector="05 / DEVELOPMENT RECORD — ACADEMICS"
           heading="BUILT ON STRONG FOUNDATIONS."
           subheading="Structured engineering education and consistent academic discipline."
           theme="light"
@@ -34,7 +34,7 @@ export const EducationSection: React.FC = () => {
                 delay: idx * 0.1,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="group relative flex flex-col justify-between border border-[#171717]/15 bg-[#F4F1EB] p-6 transition-colors hover:border-[#C8102E]"
+              className="group relative flex flex-col justify-between border border-[#171717]/15 bg-white p-6 transition-colors hover:border-[#C8102E]"
             >
               {/* Top Timeline Marker */}
               <div>

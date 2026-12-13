@@ -188,19 +188,19 @@ export const ProjectsSection: React.FC = () => {
   return (
     <section
       id="projects"
-      className="bg-carbon-weave relative overflow-hidden py-20 text-white md:py-28"
+      className="bg-editorial-grid relative overflow-hidden bg-[#EAE5DC] py-20 text-[#171717] md:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          sector="SECTOR 04 // ENGINEERING BUILDS"
+          sector="04 / ENGINEERING GARAGE"
           heading="THE ENGINEERING GARAGE."
           subheading="Every project starts with a problem worth solving."
-          theme="dark"
+          theme="light"
           rightMeta={`ACTIVE BUILDS // ${PROJECTS.length}`}
         />
 
         {/* Pit-Lane Category Filter Bar */}
-        <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border border-white/10 bg-[#171717] p-3">
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border border-[#171717]/15 bg-[#151515] p-3 text-white">
           <div className="flex items-center gap-2 px-2">
             <SlidersHorizontal className="h-3.5 w-3.5 text-[#C8102E]" />
             <span className="font-mono-telemetry text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A8A29E]">

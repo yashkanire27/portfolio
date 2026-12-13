@@ -31,8 +31,8 @@ export const Navbar: React.FC = () => {
       <header
         className={`fixed left-0 right-0 top-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? 'border-b border-white/10 bg-[#111111]/92 text-white backdrop-blur-md shadow-lg'
-            : 'border-b border-[#171717]/10 bg-[#F4F1EB]/75 text-[#171717] backdrop-blur-sm'
+            ? 'border-b border-white/12 bg-[#111111]/94 text-white backdrop-blur-md shadow-lg'
+            : 'border-b border-white/10 bg-[#151515]/70 text-white backdrop-blur-sm'
         }`}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -53,11 +53,7 @@ export const Navbar: React.FC = () => {
               <span className="font-headline text-lg tracking-[0.08em]">
                 {PROFILE.name.toUpperCase()}
               </span>
-              <span
-                className={`font-mono-telemetry text-[9px] uppercase tracking-[0.2em] ${
-                  isScrolled ? 'text-[#A8A29E]' : 'text-[#77716B]'
-                }`}
-              >
+              <span className="font-mono-telemetry text-[9px] uppercase tracking-[0.2em] text-[#A8A29E]">
                 NO. {PROFILE.racingNumber} // PORTFOLIO {PROFILE.year}
               </span>
             </div>
@@ -77,13 +73,7 @@ export const Navbar: React.FC = () => {
                   }}
                   data-cursor="nav"
                   className={`relative px-3.5 py-2 font-mono-telemetry text-[11px] font-medium uppercase tracking-[0.16em] transition-colors ${
-                    active
-                      ? isScrolled
-                        ? 'text-white'
-                        : 'text-[#C8102E]'
-                      : isScrolled
-                      ? 'text-[#A8A29E] hover:text-white'
-                      : 'text-[#171717]/75 hover:text-[#171717]'
+                    active ? 'text-white' : 'text-[#A8A29E] hover:text-white'
                   }`}
                 >
                   {item.label}
@@ -118,11 +108,7 @@ export const Navbar: React.FC = () => {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className={`inline-flex h-10 w-10 items-center justify-center border lg:hidden ${
-              isScrolled
-                ? 'border-white/20 text-white'
-                : 'border-[#171717]/20 text-[#171717]'
-            }`}
+            className="inline-flex h-10 w-10 items-center justify-center border border-white/20 text-white lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

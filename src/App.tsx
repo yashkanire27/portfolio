@@ -35,25 +35,30 @@ export const App: React.FC = () => {
           <HeroSection />
 
           <RedFlagDivider
-            label="MEET THE DRIVER // PADDOCK PROFILE"
+            label="01 / DRIVER PROFILE — MEET THE ENGINEER"
             code="LAP 01"
-            variant="light-to-dark"
+            variant="dark-to-light"
           />
           <AboutSection />
 
           <RedFlagDivider
-            label="UNDERSTAND THE ENGINEER // TELEMETRY STACK"
+            label="02 / ENGINEERING TELEMETRY — THE STACK"
             code="LAP 02"
             variant="red-wipe"
           />
           <ExpertiseSection />
 
+          <RedFlagDivider
+            label="03 / RACE EXPERIENCE — CAREER CIRCUIT"
+            code="LAP 03"
+            variant="light-to-dark"
+          />
           <ExperienceSection />
 
           <RedFlagDivider
-            label="DISCOVER THE BUILDS // ENGINEERING GARAGE"
+            label="04 / ENGINEERING GARAGE — THE BUILDS"
             code="LAP 04"
-            variant="light-to-dark"
+            variant="red-wipe"
           />
           <ProjectsSection />
 

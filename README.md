@@ -29,10 +29,10 @@ src/
 │   ├── motion/           # PitLaneReveal, RedFlagDivider, TrackTrace circuit progress
 │   ├── navigation/       # Sticky telemetry Navbar + mobile Pit-Lane drawer
 │   └── sections/
-│       ├── Hero/         # Editorial poster + dual-canvas organic helmet-to-face reveal
+│       ├── Hero/         # Dark motorsport poster + full-body organic canvas reveal
 │       ├── About/        # Paddock Identity Card + 4 engineering pillars
 │       ├── Expertise/    # Interactive 3-department Pit-Wall Telemetry Console
-│       ├── Experience/   # GSAP ScrollTrigger racing season timeline
+│       ├── Experience/   # Interactive top-view SVG F1 racing circuit with 4 pit stops
 │       ├── Projects/     # The Engineering Garage (3D tilt cards + modal dossiers)
 │       ├── Education/    # Academic milestones
 │       ├── Certifications/ # Filterable credentials & simulations
@@ -87,26 +87,24 @@ Static hero and editorial visuals live in `public/images/`:
 
 | File | Purpose | Notes |
 | --- | --- | --- |
-| `public/images/driver-face.png` | Hero base layer (Yash Kanire in unbranded crimson racing suit) | Transparent PNG, 960×1280, pixel-aligned with helmet overlay |
-| `public/images/driver-helmet.png` | Hero overlay layer (Yellow `#FFD43B` helmet + crimson suit) | Transparent PNG, 960×1280, exact same crop & suit alignment |
+| `public/images/driver-face.png` | Hero base layer (Yash Kanire in unbranded crimson racing suit) | Transparent PNG, 1080×1440 waist-up, pixel-aligned with helmet overlay |
+| `public/images/driver-helmet.png` | Hero overlay layer (Yellow `#FFD43B` helmet + crimson suit) | Transparent PNG, 1080×1440 waist-up, exact same crop & suit alignment |
 | `public/images/yash-portrait.jpg` | About section Paddock Identity Card portrait | Cropped studio portrait |
 | `public/images/f1-wireframe.jpg` | Decorative telemetry wireframe motif | Top-down F1 chassis wireframe |
 
 ---
 
-## Resume PDF Placement
+## Resume PDF Storage
 
-The Resume Dossier section (`src/components/sections/Resume/ResumeSection.tsx`) automatically scans `src/assets/resumes/` via Vite's `import.meta.glob` at build time.
+Five role-specific PDF resumes live inside `public/resumes/` and are served at `/resumes/<filename>` for inline modal preview, new-tab viewing, and direct PDF downloads:
 
-To activate live PDF downloads, place the five separate PDF files inside `src/assets/resumes/` with these exact filenames:
+1. `public/resumes/Yash-SDE.pdf` — Software Engineer (`Software Developer | Full-Stack Developer`)
+2. `public/resumes/Yash-Data-Analytics.pdf` — Data Analyst (`Data Analyst | Python | SQL | Power BI`)
+3. `public/resumes/Yash-AI.pdf` — AI / ML Engineer (`AI/ML Engineer | Data Science | Generative AI`)
+4. `public/resumes/Yash-Cloud.pdf` — Cloud / DevOps Engineer (`Cloud / DevOps Engineer`)
+5. `public/resumes/Yash-Master-Resume.pdf` — Master Resume (`Software Developer | AI/ML | Data Analytics | Cloud Fundamentals`)
 
-1. `src/assets/resumes/Yash_Kanire_Master_Resume.pdf`
-2. `src/assets/resumes/Yash_Kanire_Software_Development_Resume.pdf`
-3. `src/assets/resumes/Yash_Kanire_Data_Analytics_Resume.pdf`
-4. `src/assets/resumes/Yash_Kanire_AI_ML_Resume.pdf`
-5. `src/assets/resumes/Yash_Kanire_Cloud_DevOps_Resume.pdf`
-
-If a PDF is not present yet, the dossier card safely renders a calibrated placeholder displaying the exact file path needed instead of a broken link.
+Each profile verifies PDF availability at runtime before marking its status `AVAILABLE`.
 
 ---
 

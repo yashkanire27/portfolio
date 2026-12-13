@@ -1,0 +1,37 @@
+:root {
+  /* Core F1 Editorial Colour System */
+  --color-ivory: #F4F1EB;
+  --color-offwhite: #EAE5DC;
+  --color-racing-red: #C8102E;
+  --color-racing-red-dark: #950B20;
+  --color-dark: #171717;
+  --color-carbon: #111111;
+  --color-telemetry-grey: #77716B;
+  --color-helmet-yellow: #FFD43B;
+  --color-white: #FFFFFF;
+
+  /* Derived Surface & Hairline Tokens */
+  --border-light: rgba(23, 23, 23, 0.12);
+  --border-dark: rgba(255, 255, 255, 0.12);
+  --surface-carbon-elevated: #191919;
+  --surface-carbon-panel: #1F1F1F;
+
+  /* Typography */
+  --font-display: 'Anton', 'Bebas Neue', sans-serif;
+  --font-headline: 'Bebas Neue', 'Anton', sans-serif;
+  --font-grotesk: 'Space Grotesk', 'Inter', sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Motion Curves */
+  --ease-paddock: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-telemetry: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Z-index Scale */
+  --z-base: 1;
+  --z-overlay: 20;
+  --z-nav: 50;
+  --z-modal: 70;
+  --z-transition: 85;
+  --z-cursor: 100;
+}

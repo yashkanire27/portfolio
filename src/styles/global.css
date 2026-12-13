@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./animations.css";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-ivory);
+    color: var(--color-dark);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-ivory);
+    color: var(--color-dark);
+    overflow-x: clip;
+  }
+
+  /* Hide native cursor only when custom desktop cursor is active */
+  @media (hover: hover) and (pointer: fine) {
+    html.has-custom-cursor,
+    html.has-custom-cursor body,
+    html.has-custom-cursor a,
+    html.has-custom-cursor button,
+    html.has-custom-cursor [role="button"],
+    html.has-custom-cursor input,
+    html.has-custom-cursor textarea,
+    html.has-custom-cursor select {
+      cursor: none !important;
+    }
+  }
+
+  /* Accessible visible focus rings */
+  :focus-visible {
+    outline: 2px solid var(--color-racing-red);
+    outline-offset: 3px;
+  }
+}
+
+/* Typography Helpers */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.015em;
+  line-height: 0.92;
+}
+
+.font-headline {
+  font-family: var(--font-headline);
+  letter-spacing: 0.03em;
+  line-height: 0.96;
+}
+
+.font-grotesk {
+  font-family: var(--font-grotesk);
+}
+
+.font-mono-telemetry {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Carbon-Fibre Subtle Texture */
+.bg-carbon-weave {
+  background-color: var(--color-carbon);
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.025) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.025) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+/* Subtle Motorsport Hairline Grid */
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(23, 23, 23, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 23, 23, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-telemetry-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Racing Diagonal Hazard Stripe */
+.racing-kerb-stripe {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    var(--color-racing-red),
+    var(--color-racing-red) 12px,
+    var(--color-white) 12px,
+    var(--color-white) 24px
+  );
+}
+
+.racing-kerb-stripe-dark {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    var(--color-racing-red),
+    var(--color-racing-red) 12px,
+    #222222 12px,
+    #222222 24px
+  );
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-carbon);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-telemetry-grey);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-racing-red);
+}

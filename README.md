@@ -116,11 +116,15 @@ Build the static output (`dist/`):
 npm run build
 ```
 
-You can deploy the generated `dist/` folder directly to:
+Platform configurations are included out of the box:
 
-- **Vercel:** Connect the `yashkanire27/portfolio` repository (Framework Preset: `Vite`, Build Command: `npm run build`, Output Directory: `dist`).
-- **Netlify:** Build command `npm run build`, Publish directory `dist`.
-- **GitHub Pages:** Serve `dist/` via GitHub Actions (`base: './'` is already configured in `vite.config.ts`).
+- **Vercel** ([vercel.json](vercel.json)): Connect `yashkanire27/portfolio`, Framework Preset `Vite`, Build Command `npm run build`, Output Directory `dist`. Configured with `X-Frame-Options: SAMEORIGIN` so inline `/resumes/*.pdf` previews render inside the modal.
+- **Netlify** ([netlify.toml](netlify.toml)): Build command `npm run build`, Publish directory `dist`, SPA redirect + `SAMEORIGIN` frame header.
+- **GitHub Pages** ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)): Automatically lints, builds, and deploys `dist/` on pushes to `main` (enable **Settings → Pages → Source: GitHub Actions**). Portable relative `./` asset resolution via `assetUrl()` works cleanly under `/portfolio/`.
+
+### Direct Message Form Setup
+
+The contact form in `src/components/sections/Contact/ContactSection.tsx` submits directly via `POST` to FormSubmit (`https://formsubmit.co/ajax/yashkanire27@gmail.com`) with reply-to, subject formatting, honeypot spam protection, and a `mailto:` fallback if offline. On the very first submission from a live domain, FormSubmit sends a one-time activation confirmation email to `yashkanire27@gmail.com` — click the activation link once to enable live inbox delivery. You can optionally override the endpoint via `VITE_WEB3FORMS_KEY` or `VITE_CONTACT_ENDPOINT`.
 
 ---
 

@@ -6,6 +6,7 @@ import { useParallax } from '../../../hooks/useParallax';
 import { useReducedMotion } from '../../../hooks/useReducedMotion';
 import { SectionHeader } from '../../common/SectionHeader';
 import { PitLaneReveal } from '../../motion/PitLaneReveal';
+import { assetUrl } from '../../../utils/assetUrl';
 
 export const AboutSection: React.FC = () => {
   const reducedMotion = useReducedMotion();
@@ -59,7 +60,7 @@ export const AboutSection: React.FC = () => {
                 {/* Portrait + Number Overlay */}
                 <div className="relative aspect-[4/4.3] overflow-hidden bg-[#111111]">
                   <img
-                    src="/images/yash-portrait.jpg"
+                    src={assetUrl('images/yash-portrait.jpg')}
                     alt="Yash Kanire portrait"
                     loading="lazy"
                     className="h-full w-full object-cover object-top grayscale-[15%] contrast-105 transition-transform duration-700 hover:scale-[1.03]"

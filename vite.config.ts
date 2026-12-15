@@ -15,7 +15,7 @@ export default defineConfig({
             if (id.includes('react-dom') || id.includes('/react/')) {
               return 'vendor';
             }
-            if (id.includes('motion') || id.includes('gsap')) {
+            if (id.includes('motion')) {
               return 'motion';
             }
             if (id.includes('lucide-react')) {

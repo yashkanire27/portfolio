@@ -4,6 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "description": "F1-inspired cinematic interactive personal portfolio for Yash Kanire",
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -11,7 +14,6 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "gsap": "^3.13.0",
     "lucide-react": "^0.511.0",
     "motion": "^12.12.1",
     "react": "^19.1.0",
@@ -22,7 +24,6 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
-    "sharp": "^0.34.2",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite": "^8.4.2"

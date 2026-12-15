@@ -223,7 +223,7 @@ export const ResumePreviewModal: React.FC<ResumePreviewModalProps> = ({
                   <p className="mt-2 max-w-md text-sm text-[#A8A29E]">
                     Expected file at{' '}
                     <code className="font-mono-telemetry text-[#FFD43B]">
-                      public{pdfUrl}
+                      public/resumes/{dossier.pdfFilename}
                     </code>{' '}
                     could not be loaded. Please verify the file exists inside{' '}
                     <code className="font-mono-telemetry text-white">

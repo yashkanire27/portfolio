@@ -1,4 +1,5 @@
 import type { ResumeDossier } from '../types/portfolio';
+import { assetUrl } from '../utils/assetUrl';
 
 /**
  * Maps each selectable career profile directly to the verified PDF files
@@ -145,7 +146,7 @@ export const RESUME_DOSSIERS: ResumeDossier[] = [
 ];
 
 export function getResumePublicUrl(pdfFilename: string): string {
-  return `/resumes/${pdfFilename}`;
+  return assetUrl(`resumes/${pdfFilename}`);
 }
 
 /**

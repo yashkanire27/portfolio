@@ -7,6 +7,7 @@ import { useParallax } from '../../../hooks/useParallax';
 import { useMotionTelemetry } from '../../../context/MotionContext';
 import { useReducedMotion } from '../../../hooks/useReducedMotion';
 import { MagneticButton } from '../../common/MagneticButton';
+import { assetUrl } from '../../../utils/assetUrl';
 
 export const HeroSection: React.FC = () => {
   const reducedMotion = useReducedMotion();
@@ -20,8 +21,8 @@ export const HeroSection: React.FC = () => {
     addBrushSegment,
     resetPointerChain,
   } = useHelmetReveal({
-    faceSrc: '/images/driver-face.png',
-    helmetSrc: '/images/driver-helmet.png',
+    faceSrc: assetUrl('images/driver-face.png'),
+    helmetSrc: assetUrl('images/driver-helmet.png'),
     trailDurationMs: 1100,
     reducedMotion,
   });
@@ -338,7 +339,7 @@ export const HeroSection: React.FC = () => {
             >
               {(!imagesReady || reducedMotion) && (
                 <img
-                  src="/images/driver-helmet.png"
+                  src={assetUrl('images/driver-helmet.png')}
                   alt="Yash Kanire in yellow racing helmet and crimson racing suit"
                   className="h-full w-full object-contain"
                 />

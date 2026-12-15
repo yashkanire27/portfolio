@@ -4,6 +4,7 @@ import { Cpu, Database, Layers, Terminal } from 'lucide-react';
 import { SKILL_DEPARTMENTS } from '../../../data/skills';
 import { useReducedMotion } from '../../../hooks/useReducedMotion';
 import { SectionHeader } from '../../common/SectionHeader';
+import { assetUrl } from '../../../utils/assetUrl';
 
 const DEPT_ICONS: Record<string, React.ReactNode> = {
   'software-engineering': <Terminal className="h-4 w-4" />,
@@ -179,7 +180,7 @@ export const ExpertiseSection: React.FC = () => {
                 {/* Subtle F1 Chassis Wireframe Thumbnail */}
                 <div className="mt-4 flex items-center gap-3 border border-white/10 bg-[#0B0B0B] p-2.5">
                   <img
-                    src="/images/f1-wireframe.jpg"
+                    src={assetUrl('images/f1-wireframe.jpg')}
                     alt="Decorative motorsport chassis wireframe graphic"
                     loading="lazy"
                     className="h-12 w-12 shrink-0 rotate-90 object-cover opacity-80"
